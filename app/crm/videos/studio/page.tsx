@@ -2,30 +2,39 @@
 
 // Video studio: record yourself (or brand a video you've already filmed) with your logo and name on it,
 // a script only you can see, a 3 second countdown and background effects.
+// You can also show a presentation (a PDF of your slides, or a shared window) with you in a circle or alongside it.
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Compositor,
+  MAX_SLIDES,
   ORANGE,
   SIZES,
   api,
+  backgroundTicker,
   copyRich,
   emailSnippet,
   extFor,
   formatTime,
   getSegmenter,
   loadImage,
+  loadSlides,
   makeGif,
   makeThumbnail,
   pickMime,
   upload,
   type Background,
+  type BubbleCorner,
   type Corner,
+  type Deck,
   type Format,
+  type Layout,
   type Look,
 } from "../engine";
 
 const MAX_SECONDS = 180;
+// With a presentation you get longer, at a lower data rate so the file stays under the 50MB limit
+const MAX_SECONDS_DECK = 300;
 const GIF_START = 0.5;
 const GIF_END = 3.5;
 const GIF_FPS = 8;
@@ -39,6 +48,7 @@ export default function StudioPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const camRef = useRef<HTMLVideoElement>(null);
   const fileRef = useRef<HTMLVideoElement>(null);
+  const screenRef = useRef<HTMLVideoElement>(null);
   const scriptBoxRef = useRef<HTMLDivElement>(null);
   const comp = useRef<Compositor | null>(null);
 
@@ -57,6 +67,19 @@ export default function StudioPage() {
   const [bgPath, setBgPath] = useState<string | null>(null);
   const [bgStatus, setBgStatus] = useState<"off" | "loading" | "ready">("off");
   const [format, setFormat] = useState<Format>("landscape");
+
+  // Presentation
+  const [deckKind, setDeckKind] = useState<"none" | "slides" | "screen">("none");
+  const [slides, setSlides] = useState<HTMLCanvasElement[]>([]);
+  const [slideThumbs, setSlideThumbs] = useState<string[]>([]);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [slidesName, setSlidesName] = useState("");
+  const [slideLoad, setSlideLoad] = useState<string | null>(null);
+  const [sharing, setSharing] = useState(false);
+  const [layout, setLayout] = useState<Layout>("bubble");
+  const [bubbleCorner, setBubbleCorner] = useState<BubbleCorner>("bottom-right");
+  const screenStream = useRef<MediaStream | null>(null);
+  const [maxSeconds, setMaxSeconds] = useState(MAX_SECONDS);
 
   // Script
   const [script, setScript] = useState("");
@@ -104,8 +127,14 @@ export default function StudioPage() {
     logoBox: false,
     background: "none",
     bgImage: null,
+    deck: null,
+    layout: "bubble",
+    bubbleCorner: "bottom-right",
   });
-  look.current = { name, jobTitle, extraLine, showNameBar, nameBarSeconds, logo, logoCorner, logoBox, background, bgImage };
+  let deck: Deck = null;
+  if (source === "camera" && deckKind === "slides") deck = slides[slideIndex] ?? null;
+  if (source === "camera" && deckKind === "screen" && sharing) deck = screenRef.current;
+  look.current = { name, jobTitle, extraLine, showNameBar, nameBarSeconds, logo, logoCorner, logoBox, background, bgImage, deck, layout, bubbleCorner };
 
   // ---------- Load your saved settings ----------
   useEffect(() => {
@@ -213,7 +242,9 @@ export default function StudioPage() {
     const gctx = gifCanvas.getContext("2d", { willReadFrequently: true })!;
 
     let raf = 0;
-    const loop = () => {
+    let lastDraw = 0;
+    const drawFrame = () => {
+      lastDraw = performance.now();
       const src = source === "file" ? fileRef.current : camRef.current;
       const rec = stageRef.current === "recording" && startAt.current != null;
       const t = rec ? (performance.now() - startAt.current!) / 1000 : null;
@@ -234,10 +265,21 @@ export default function StudioPage() {
           thumbCanvas.current = c;
         }
       }
+    };
+    const loop = () => {
+      drawFrame();
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
+    // When this tab is behind another window (e.g. you're clicking through PowerPoint), the browser
+    // stops the normal loop, so this keeps drawing about 30 times a second instead
+    const stopTicker = backgroundTicker(33, () => {
+      if (performance.now() - lastDraw > 60) drawFrame();
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      stopTicker();
+    };
   }, [format, source]);
 
   // Timer while recording, with a hard stop at 3 minutes
@@ -246,11 +288,32 @@ export default function StudioPage() {
     const t = setInterval(() => {
       const s = startAt.current ? (performance.now() - startAt.current) / 1000 : 0;
       setElapsed(s);
-      if (s >= MAX_SECONDS) stopRecording();
+      if (s >= maxSeconds) stopRecording();
     }, 250);
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stage]);
+  }, [stage, maxSeconds]);
+
+  // Arrow keys (or a presentation clicker) move between slides
+  useEffect(() => {
+    if (deckKind !== "slides" || !slides.length) return;
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      if (el && (el.tagName === "TEXTAREA" || el.tagName === "INPUT" || el.tagName === "SELECT" || el.isContentEditable)) return;
+      if (["ArrowRight", "ArrowDown", "PageDown"].includes(e.key)) {
+        e.preventDefault();
+        setSlideIndex((i) => Math.min(slides.length - 1, i + 1));
+      } else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) {
+        e.preventDefault();
+        setSlideIndex((i) => Math.max(0, i - 1));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [deckKind, slides]);
+
+  // Stop sharing your screen when you leave the page
+  useEffect(() => () => screenStream.current?.getTracks().forEach((t) => t.stop()), []);
 
   // The script scrolls on its own while you record
   useEffect(() => {
@@ -278,7 +341,9 @@ export default function StudioPage() {
     const mime = pickMime();
     if (!mime) return setError("This browser can't record video. Use Google Chrome, Edge or Safari.");
     const stream = new MediaStream([...canvas.captureStream(30).getVideoTracks(), ...audioTracks()]);
-    const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2_000_000, audioBitsPerSecond: 128_000 });
+    const withDeck = source === "camera" && deckKind !== "none" && (deckKind === "slides" ? slides.length > 0 : sharing);
+    setMaxSeconds(withDeck ? MAX_SECONDS_DECK : MAX_SECONDS);
+    const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: withDeck ? 1_100_000 : 2_000_000, audioBitsPerSecond: 128_000 });
     chunks.current = [];
     gifFrames.current = [];
     lastGifAt.current = -1;
@@ -418,6 +483,65 @@ export default function StudioPage() {
     setTimeout(() => setCopied(null), 2500);
   }
 
+  // ---------- Presentation ----------
+  async function pickSlides(list: FileList) {
+    const files = Array.from(list);
+    setError(null);
+    setSlideLoad("Reading your slides…");
+    try {
+      const out = await loadSlides(files, (done, total) => setSlideLoad(`Reading slide ${done} of ${total}…`));
+      const thumbs = out.map((c) => {
+        const t = document.createElement("canvas");
+        const sc = 160 / Math.max(c.width, c.height);
+        t.width = Math.round(c.width * sc);
+        t.height = Math.round(c.height * sc);
+        t.getContext("2d")!.drawImage(c, 0, 0, t.width, t.height);
+        return t.toDataURL("image/jpeg", 0.7);
+      });
+      setSlides(out);
+      setSlideThumbs(thumbs);
+      setSlideIndex(0);
+      setSlidesName(files.length === 1 ? files[0].name : `${out.length} pictures`);
+      if (layout === "me") setLayout("bubble");
+    } catch (e) {
+      setError(`Couldn't read those slides. ${(e as Error).message}`);
+    }
+    setSlideLoad(null);
+  }
+
+  async function shareScreen() {
+    setError(null);
+    try {
+      const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: false });
+      screenStream.current?.getTracks().forEach((t) => t.stop());
+      screenStream.current = stream;
+      const v = screenRef.current;
+      if (v) {
+        v.srcObject = stream;
+        await v.play().catch(() => {});
+      }
+      stream.getVideoTracks()[0]?.addEventListener("ended", () => {
+        setSharing(false);
+        screenStream.current = null;
+      });
+      setSharing(true);
+      if (layout === "me") setLayout("bubble");
+    } catch (e) {
+      if ((e as Error).name !== "NotAllowedError") setError(`Couldn't share your screen. ${(e as Error).message}`);
+    }
+  }
+
+  function stopSharing() {
+    screenStream.current?.getTracks().forEach((t) => t.stop());
+    screenStream.current = null;
+    setSharing(false);
+  }
+
+  function chooseDeck(kind: "none" | "slides" | "screen") {
+    if (kind !== "screen") stopSharing();
+    setDeckKind(kind);
+  }
+
   // ---------- Uploading a logo or background ----------
   async function pickImage(file: File, kind: "logo" | "background") {
     setError(null);
@@ -472,6 +596,7 @@ export default function StudioPage() {
       {/* Hidden sources that feed the canvas */}
       <video ref={camRef} muted playsInline autoPlay className="pointer-events-none absolute h-px w-px opacity-0" />
       <video ref={fileRef} playsInline preload="auto" className="pointer-events-none absolute h-px w-px opacity-0" />
+      <video ref={screenRef} muted playsInline autoPlay className="pointer-events-none absolute h-px w-px opacity-0" />
 
       <div className={showRecorder ? "grid gap-5 lg:grid-cols-[1fr_320px]" : "hidden"}>
         {/* ---------- Camera and script ---------- */}
@@ -488,7 +613,7 @@ export default function StudioPage() {
             {stage === "recording" && (
               <div className="absolute left-3 top-3 flex items-center gap-2 rounded-full bg-black/60 px-3 py-1 text-sm font-semibold text-white">
                 <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-red-500" />
-                {formatTime(elapsed)} / {formatTime(MAX_SECONDS)}
+                {formatTime(elapsed)} / {formatTime(maxSeconds)}
               </div>
             )}
             {stage === "processing" && (
@@ -498,6 +623,86 @@ export default function StudioPage() {
               <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-3 py-1 text-xs text-white">Loading background effects…</div>
             )}
           </div>
+
+          {/* ---------- Presentation controls (work while you record) ---------- */}
+          {source === "camera" && deckKind !== "none" && (
+            <div className="mt-3 rounded-2xl bg-white p-3 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-2">
+                  {(
+                    [
+                      ["bubble", "Me in a circle"],
+                      ["side", format === "landscape" ? "Side by side" : "Slides on top"],
+                      ["me", "Just me"],
+                    ] as [Layout, string][]
+                  ).map(([v, t]) => (
+                    <button key={v} className={chip(layout === v)} onClick={() => setLayout(v)}>
+                      {t}
+                    </button>
+                  ))}
+                </div>
+                {layout === "bubble" && (
+                  <div className="flex gap-2">
+                    <button className={chip(bubbleCorner === "bottom-left")} onClick={() => setBubbleCorner("bottom-left")}>
+                      ◤ Left
+                    </button>
+                    <button className={chip(bubbleCorner === "bottom-right")} onClick={() => setBubbleCorner("bottom-right")}>
+                      Right ◥
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {deckKind === "slides" && slides.length > 0 && (
+                <>
+                  <div className="mt-3 flex items-center gap-3">
+                    <button
+                      onClick={() => setSlideIndex((i) => Math.max(0, i - 1))}
+                      disabled={slideIndex === 0}
+                      className="rounded-full border border-slate-200 px-4 py-2 text-lg font-bold text-[#1F3447] disabled:opacity-30"
+                      aria-label="Previous slide"
+                    >
+                      ◀
+                    </button>
+                    <p className="flex-1 text-center text-sm font-semibold text-slate-700">
+                      Slide {slideIndex + 1} of {slides.length}
+                      <span className="block text-xs font-normal text-slate-400">Use the arrow keys or a clicker</span>
+                    </p>
+                    <button
+                      onClick={() => setSlideIndex((i) => Math.min(slides.length - 1, i + 1))}
+                      disabled={slideIndex === slides.length - 1}
+                      className="rounded-full px-4 py-2 text-lg font-bold text-white disabled:opacity-30"
+                      style={{ background: ORANGE }}
+                      aria-label="Next slide"
+                    >
+                      ▶
+                    </button>
+                  </div>
+                  <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+                    {slideThumbs.map((t, i) => (
+                      <button
+                        key={i}
+                        onClick={() => setSlideIndex(i)}
+                        className={`relative shrink-0 overflow-hidden rounded-md border-2 ${i === slideIndex ? "border-[#F7931E]" : "border-transparent opacity-70 hover:opacity-100"}`}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={t} alt={`Slide ${i + 1}`} className="h-14 w-auto" />
+                        <span className="absolute bottom-0 left-0 rounded-tr bg-black/60 px-1 text-[10px] text-white">{i + 1}</span>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {deckKind === "screen" && (
+                <p className="mt-3 text-xs text-slate-500">
+                  {sharing
+                    ? "Whatever is in the window you shared is being shown. You can switch to that window while recording; the recording carries on."
+                    : "Choose a window to share in the Presentation box on the right."}
+                </p>
+              )}
+            </div>
+          )}
 
           <div className="mt-3 flex flex-wrap items-center gap-3">
             {stage === "recording" ? (
@@ -515,7 +720,11 @@ export default function StudioPage() {
               </button>
             )}
             <p className="text-xs text-slate-500">
-              {source === "file" ? "Your video plays through once with your logo and name added. Keep this tab open." : "3 second countdown, then you're recording. Up to 3 minutes."}
+              {source === "file"
+                ? "Your video plays through once with your logo and name added. Keep this tab open."
+                : deckKind !== "none" && (deckKind === "slides" ? slides.length > 0 : sharing)
+                  ? "3 second countdown, then you're recording. Up to 5 minutes with a presentation."
+                  : "3 second countdown, then you're recording. Up to 3 minutes."}
             </p>
           </div>
 
@@ -609,6 +818,67 @@ export default function StudioPage() {
               </button>
             </div>
           </div>
+
+          {source === "camera" && (
+            <div className="rounded-2xl bg-white p-4 shadow-sm">
+              <p className="mb-2 text-sm font-bold text-slate-800">Presentation</p>
+              <div className="flex flex-wrap gap-2">
+                <button className={chip(deckKind === "none")} onClick={() => chooseDeck("none")}>
+                  None
+                </button>
+                <button className={chip(deckKind === "slides")} onClick={() => chooseDeck("slides")}>
+                  My slides
+                </button>
+                <button className={chip(deckKind === "screen")} onClick={() => chooseDeck("screen")}>
+                  Share a window
+                </button>
+              </div>
+
+              {deckKind === "slides" && (
+                <div className="mt-3">
+                  <label className="flex cursor-pointer items-center justify-center rounded-lg border-2 border-dashed border-slate-200 px-3 py-3 text-center text-sm font-semibold text-slate-600 hover:border-[#F7931E]">
+                    {slideLoad || (slides.length ? `${slidesName} · ${slides.length} slides (change)` : "Upload your slides (PDF)")}
+                    <input
+                      type="file"
+                      accept="application/pdf,.pdf,image/*"
+                      multiple
+                      className="hidden"
+                      disabled={!!slideLoad}
+                      onChange={(e) => {
+                        if (e.target.files?.length) pickSlides(e.target.files);
+                        e.target.value = "";
+                      }}
+                    />
+                  </label>
+                  <p className="mt-2 text-xs text-slate-400">
+                    In PowerPoint: File → Save As → PDF. Or Google Slides: File → Download → PDF. Pictures work too. Up to {MAX_SLIDES} slides.
+                  </p>
+                </div>
+              )}
+
+              {deckKind === "screen" && (
+                <div className="mt-3">
+                  {sharing ? (
+                    <div className="flex gap-2">
+                      <button onClick={shareScreen} className="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm">
+                        Share a different window
+                      </button>
+                      <button onClick={stopSharing} className="rounded-lg border border-slate-200 px-3 py-2 text-sm text-red-600">
+                        Stop
+                      </button>
+                    </div>
+                  ) : (
+                    <button onClick={shareScreen} className="w-full rounded-lg px-3 py-2.5 text-sm font-semibold text-white" style={{ background: ORANGE }}>
+                      Choose a window to share
+                    </button>
+                  )}
+                  <p className="mt-2 text-xs text-slate-400">
+                    Pick the PowerPoint or browser window, not this tab. Turn off notifications first so nothing pops up in the video. Works on a laptop or desktop in Chrome or Edge.
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
 
           <div className="rounded-2xl bg-white p-4 shadow-sm">
             <p className="mb-2 text-sm font-bold text-slate-800">Name bar</p>

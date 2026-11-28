@@ -8,6 +8,11 @@ export const ORANGE = "#F7931E";
 export type Corner = "top-left" | "top-right" | "bottom-right";
 export type Background = "none" | "blur" | "navy" | "image";
 export type Format = "landscape" | "portrait";
+// How you and the presentation share the screen
+export type Layout = "bubble" | "side" | "me";
+export type BubbleCorner = "bottom-right" | "bottom-left";
+// The presentation being shown: a slide (drawn to a canvas) or a shared screen/window (a video)
+export type Deck = HTMLCanvasElement | HTMLVideoElement | null;
 
 export type Look = {
   name: string;
@@ -20,6 +25,9 @@ export type Look = {
   logoBox: boolean;
   background: Background;
   bgImage: HTMLImageElement | null;
+  deck: Deck;
+  layout: Layout;
+  bubbleCorner: BubbleCorner;
 };
 
 export const SIZES: Record<Format, { w: number; h: number }> = {
@@ -72,6 +80,35 @@ export function drawCover(ctx: CanvasRenderingContext2D, src: CanvasImageSource,
   ctx.drawImage(src, (sw - cw) / 2, (sh - ch) / 2, cw, ch, 0, 0, w, h);
 }
 
+// Draws a source to fit inside the area without cropping (like CSS object-fit: contain)
+function drawContain(ctx: CanvasRenderingContext2D, src: CanvasImageSource, sw: number, sh: number, x: number, y: number, w: number, h: number) {
+  if (!sw || !sh) return;
+  const scale = Math.min(w / sw, h / sh);
+  const dw = sw * scale;
+  const dh = sh * scale;
+  ctx.drawImage(src, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+}
+
+// Fills an area from part of a source, keeping the point (fx, fy) in view (fractions of the source)
+function drawCrop(ctx: CanvasRenderingContext2D, src: CanvasImageSource, sw: number, sh: number, x: number, y: number, w: number, h: number, fx: number, fy: number, zoom = 1) {
+  if (!sw || !sh) return;
+  const scale = Math.max(w / sw, h / sh) * zoom;
+  const cw = Math.min(sw, w / scale);
+  const ch = Math.min(sh, h / scale);
+  const cx = Math.min(sw - cw, Math.max(0, sw * fx - cw / 2));
+  const cy = Math.min(sh - ch, Math.max(0, sh * fy - ch / 2));
+  ctx.drawImage(src, cx, cy, cw, ch, x, y, w, h);
+}
+
+function deckSize(deck: Deck): { w: number; h: number } | null {
+  if (!deck) return null;
+  if (deck instanceof HTMLVideoElement) {
+    if (deck.readyState < 2 || !deck.videoWidth) return null;
+    return { w: deck.videoWidth, h: deck.videoHeight };
+  }
+  return deck.width ? { w: deck.width, h: deck.height } : null;
+}
+
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -115,6 +152,8 @@ export function getSegmenter() {
 
 // ---------- The compositor ----------
 
+type BarPlace = { x: number; bottom: number; maxW: number; alignRight: boolean };
+
 export class Compositor {
   canvas: HTMLCanvasElement;
   ctx: CanvasRenderingContext2D;
@@ -122,6 +161,7 @@ export class Compositor {
   private person = document.createElement("canvas");
   private mask = document.createElement("canvas");
   private tiny = document.createElement("canvas");
+  private cam = document.createElement("canvas");
   private maskData: ImageData | null = null;
   private lastTs = 0;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -133,7 +173,7 @@ export class Compositor {
   }
 
   setSize(w: number, h: number) {
-    for (const c of [this.canvas, this.frame, this.person]) {
+    for (const c of [this.canvas, this.frame, this.person, this.cam]) {
       c.width = w;
       c.height = h;
     }
@@ -144,12 +184,95 @@ export class Compositor {
   // Draws one frame. `elapsed` is seconds into the recording (or null when not recording).
   draw(source: HTMLVideoElement, look: Look, elapsed: number | null) {
     const { width: W, height: H } = this.canvas;
+    const deck = look.layout !== "me" ? look.deck : null;
+    const size = deckSize(deck);
+    if (!deck || !size) {
+      // Just you, filling the frame
+      if (!this.drawPerson(this.ctx, source, look)) return;
+      this.drawOverlays(look, elapsed, null);
+      return;
+    }
+
+    // You and the presentation
     const ctx = this.ctx;
+    const camCtx = this.cam.getContext("2d")!;
+    const haveCam = this.drawPerson(camCtx, source, look);
+    const unit = Math.min(W, H);
+    const margin = unit * 0.035;
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, "#1F3447");
+    g.addColorStop(1, NAVY);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    let bar: BarPlace;
+    if (look.layout === "bubble") {
+      // The presentation fills the screen, you're in a circle in the corner
+      drawContain(ctx, deck, size.w, size.h, 0, 0, W, H);
+      const d = unit * (W > H ? 0.3 : 0.34);
+      const left = look.bubbleCorner === "bottom-left";
+      const x = left ? margin : W - margin - d;
+      const y = H - margin - d;
+      if (haveCam) {
+        ctx.save();
+        ctx.shadowColor = "rgba(0,0,0,0.45)";
+        ctx.shadowBlur = d * 0.08;
+        ctx.fillStyle = NAVY;
+        ctx.beginPath();
+        ctx.arc(x + d / 2, y + d / 2, d / 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x + d / 2, y + d / 2, d / 2, 0, Math.PI * 2);
+        ctx.clip();
+        drawCrop(ctx, this.cam, W, H, x, y, d, d, 0.5, 0.42, 1.15);
+        ctx.restore();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = unit * 0.008;
+        ctx.beginPath();
+        ctx.arc(x + d / 2, y + d / 2, d / 2, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      bar = left ? { x: W - margin, bottom: H - margin, maxW: W - d - margin * 3, alignRight: true } : { x: margin, bottom: H - margin, maxW: W - d - margin * 3, alignRight: false };
+    } else if (W > H) {
+      // Side by side: presentation on the left, you on the right
+      const slideW = W * 0.7;
+      drawContain(ctx, deck, size.w, size.h, margin, margin, slideW - margin * 1.5, H - margin * 2);
+      const px = slideW + margin * 0.5;
+      const pw = W - px - margin;
+      const ph = H - margin * 2;
+      ctx.save();
+      roundRect(ctx, px, margin, pw, ph, unit * 0.02);
+      ctx.clip();
+      if (haveCam) drawCrop(ctx, this.cam, W, H, px, margin, pw, ph, 0.5, 0.45);
+      ctx.restore();
+      bar = { x: px + margin * 0.4, bottom: H - margin * 1.4, maxW: pw - margin * 0.8, alignRight: false };
+    } else {
+      // Portrait: presentation on top, you underneath
+      const slideH = H * 0.42;
+      drawContain(ctx, deck, size.w, size.h, margin, margin, W - margin * 2, slideH - margin);
+      const py = slideH + margin * 0.5;
+      const ph = H - py - margin;
+      ctx.save();
+      roundRect(ctx, margin, py, W - margin * 2, ph, unit * 0.03);
+      ctx.clip();
+      if (haveCam) drawCrop(ctx, this.cam, W, H, margin, py, W - margin * 2, ph, 0.5, 0.45);
+      ctx.restore();
+      bar = { x: margin * 1.6, bottom: H - margin * 1.6, maxW: W - margin * 3.2, alignRight: false };
+    }
+    this.drawOverlays(look, elapsed, bar);
+  }
+
+  // Draws you (with any background effect) onto `out`, filling it. Returns false if the camera isn't ready.
+  private drawPerson(out: CanvasRenderingContext2D, source: HTMLVideoElement, look: Look): boolean {
+    const { width: W, height: H } = this.canvas;
+    const ctx = out;
     const fctx = this.frame.getContext("2d")!;
     if (source.readyState < 2) {
       ctx.fillStyle = NAVY;
       ctx.fillRect(0, 0, W, H);
-      return;
+      return false;
     }
     drawCover(fctx, source, source.videoWidth, source.videoHeight, W, H);
 
@@ -222,17 +345,18 @@ export class Compositor {
         ctx.drawImage(this.frame, 0, 0);
       }
     }
-
-    this.drawOverlays(look, elapsed);
+    return true;
   }
 
-  private drawOverlays(look: Look, elapsed: number | null) {
+  // Logo in a corner and the name bar. `bar` says where the name bar goes when a presentation is showing.
+  private drawOverlays(look: Look, elapsed: number | null, bar: BarPlace | null) {
     const { width: W, height: H } = this.canvas;
     const ctx = this.ctx;
     const unit = Math.min(W, H);
     const margin = unit * 0.045;
 
-    // Logo in the corner
+    // Logo in the corner (with a presentation showing, it stays at the top, out of your way)
+    const corner: Corner = bar && look.logoCorner === "bottom-right" ? "top-right" : look.logoCorner;
     if (look.logo) {
       const maxW = W * (W > H ? 0.17 : 0.3);
       const maxH = unit * 0.12;
@@ -240,8 +364,8 @@ export class Compositor {
       const lw = look.logo.naturalWidth * s;
       const lh = look.logo.naturalHeight * s;
       const pad = look.logoBox ? unit * 0.018 : 0;
-      const x = look.logoCorner === "top-left" ? margin : W - margin - lw - pad * 2;
-      const y = look.logoCorner === "bottom-right" ? H - margin - lh - pad * 2 : margin;
+      const x = corner === "top-left" ? margin : W - margin - lw - pad * 2;
+      const y = corner === "bottom-right" ? H - margin - lh - pad * 2 : margin;
       if (look.logoBox) {
         ctx.fillStyle = "rgba(255,255,255,0.92)";
         roundRect(ctx, x, y, lw + pad * 2, lh + pad * 2, unit * 0.015);
@@ -259,6 +383,7 @@ export class Compositor {
         alpha = Math.min(fadeIn, fadeOut);
       }
       if (alpha > 0) {
+        const place = bar;
         ctx.save();
         ctx.globalAlpha = alpha;
         const nameSize = Math.round(unit * 0.05);
@@ -277,29 +402,113 @@ export class Compositor {
         const padY = unit * 0.025;
         const gap = unit * 0.01;
         const boxH = padY * 2 + lines.reduce((a, l) => a + l.size, 0) + gap * (lines.length - 1);
-        const bar = unit * 0.012;
-        const boxW = Math.min(W - margin * 2, textW + padX * 2 + bar);
-        const x = margin;
-        const y = H - margin - boxH;
+        const stripe = unit * 0.012;
+        const room = place ? place.maxW : W - margin * 2;
+        const boxW = Math.min(room, textW + padX * 2 + stripe);
+        const x = place ? (place.alignRight ? place.x - boxW : place.x) : margin;
+        const y = (place ? place.bottom : H - margin) - boxH;
         ctx.fillStyle = "rgba(15,36,56,0.9)";
         roundRect(ctx, x, y, boxW, boxH, unit * 0.015);
         ctx.fill();
         ctx.fillStyle = ORANGE;
-        roundRect(ctx, x, y, bar * 1.6, boxH, unit * 0.01);
+        roundRect(ctx, x, y, stripe * 1.6, boxH, unit * 0.01);
         ctx.fill();
-        ctx.fillRect(x + bar * 0.8, y, bar * 0.8, boxH);
+        ctx.fillRect(x + stripe * 0.8, y, stripe * 0.8, boxH);
         let ty = y + padY;
         ctx.textBaseline = "top";
         for (const l of lines) {
           ctx.font = `${l.bold ? "bold " : ""}${l.size}px ${font}`;
           ctx.fillStyle = l.color;
-          ctx.fillText(l.text, x + bar + padX, ty, boxW - bar - padX * 2);
+          ctx.fillText(l.text, x + stripe + padX, ty, boxW - stripe - padX * 2);
           ty += l.size + gap;
         }
         ctx.restore();
       }
     }
   }
+}
+
+// ---------- Presentations: turning a PDF (or pictures) into slides ----------
+
+const PDF_BASE = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build";
+export const MAX_SLIDES = 60;
+const SLIDE_LONG_SIDE = 1600;
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let pdfPromise: Promise<any> | null = null;
+function getPdf() {
+  if (!pdfPromise) {
+    pdfPromise = (async () => {
+      const lib = await importUrl(`${PDF_BASE}/pdf.min.mjs`);
+      // The PDF reader's helper runs in the background; this small wrapper lets it load from the CDN
+      const wrapper = URL.createObjectURL(new Blob([`import "${PDF_BASE}/pdf.worker.min.mjs";`], { type: "text/javascript" }));
+      lib.GlobalWorkerOptions.workerPort = new Worker(wrapper, { type: "module" });
+      return lib;
+    })();
+    pdfPromise.catch(() => (pdfPromise = null));
+  }
+  return pdfPromise;
+}
+
+function slideCanvas(w: number, h: number) {
+  const c = document.createElement("canvas");
+  c.width = Math.round(w);
+  c.height = Math.round(h);
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, c.width, c.height);
+  return { c, ctx };
+}
+
+// Reads the files you chose (one PDF, or some pictures) into slides, in order
+export async function loadSlides(files: File[], onProgress: (done: number, total: number) => void): Promise<HTMLCanvasElement[]> {
+  const pdf = files.find((f) => f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf"));
+  if (pdf) {
+    const lib = await getPdf();
+    const doc = await lib.getDocument({ data: new Uint8Array(await pdf.arrayBuffer()) }).promise;
+    const total = Math.min(doc.numPages, MAX_SLIDES);
+    const out: HTMLCanvasElement[] = [];
+    for (let i = 1; i <= total; i++) {
+      const page = await doc.getPage(i);
+      const base = page.getViewport({ scale: 1 });
+      const scale = SLIDE_LONG_SIDE / Math.max(base.width, base.height);
+      const vp = page.getViewport({ scale });
+      const { c, ctx } = slideCanvas(vp.width, vp.height);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      out.push(c);
+      onProgress(i, total);
+    }
+    doc.destroy?.();
+    return out;
+  }
+  const pictures = files.filter((f) => f.type.startsWith("image/")).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })).slice(0, MAX_SLIDES);
+  if (!pictures.length) throw new Error("Choose a PDF of your slides, or some pictures (PNG or JPG).");
+  const out: HTMLCanvasElement[] = [];
+  for (let i = 0; i < pictures.length; i++) {
+    const img = await loadImage(pictures[i]);
+    const scale = Math.min(1, SLIDE_LONG_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+    const { c, ctx } = slideCanvas(img.naturalWidth * scale, img.naturalHeight * scale);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(img.src);
+    out.push(c);
+    onProgress(i + 1, pictures.length);
+  }
+  return out;
+}
+
+// A timer that keeps ticking when this tab is in the background (browsers pause normal animation there),
+// so the recording carries on while you're in PowerPoint or another window.
+export function backgroundTicker(ms: number, fn: () => void) {
+  const code = `let t;onmessage=(e)=>{clearInterval(t);if(e.data>0)t=setInterval(()=>postMessage(0),e.data)}`;
+  const url = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
+  const w = new Worker(url);
+  w.onmessage = fn;
+  w.postMessage(ms);
+  return () => {
+    w.postMessage(0);
+    w.terminate();
+    URL.revokeObjectURL(url);
+  };
 }
 
 // ---------- Recording ----------
