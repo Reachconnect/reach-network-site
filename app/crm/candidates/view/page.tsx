@@ -4,6 +4,7 @@ import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { CallButton, NoteBody } from "../../PhoneBits";
 import BrandedCv from "../BrandedCv";
 import SpecCard from "../SpecCard";
 import { Icon, JOB_TYPES, NOTE_KINDS, STAGES, candidateName, timeAgo, ukDate, ukDateTime, waLink, type Candidate, type Specialism, type StageKey } from "../../crm";
@@ -192,9 +193,10 @@ function CandidateView() {
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
+          {c.phone && <CallButton number={c.phone} />}
           {c.phone && (
             <a href={`tel:${c.phone}`} className="flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-[#1F3447] hover:bg-slate-50">
-              <Icon name="phone" className="h-4 w-4" /> Call
+              <Icon name="phone" className="h-4 w-4" /> Dial
             </a>
           )}
           {wa && (
@@ -272,7 +274,7 @@ function CandidateView() {
                         <Icon name="trash" className="h-4 w-4" />
                       </button>
                     </div>
-                    <p className="mt-1.5 whitespace-pre-wrap text-sm text-slate-800">{n.body}</p>
+                    <NoteBody body={n.body} />
                   </li>
                 ))}
               </ul>

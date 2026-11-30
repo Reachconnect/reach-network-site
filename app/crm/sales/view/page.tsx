@@ -4,6 +4,7 @@ import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { CallButton, NoteBody } from "../../PhoneBits";
 import TermsCard from "../../TermsCard";
 import CompanyJobs from "../CompanyJobs";
 import { COMPANY_STAGES, Icon, NOTE_KINDS, timeAgo, ukDate, ukDateTime, waLink, type Company, type CompanyStageKey, type Contact, type Specialism } from "../../crm";
@@ -199,9 +200,10 @@ function CompanyView() {
               <Icon name="globe" className="h-4 w-4" /> Website
             </a>
           )}
+          {c.phone && <CallButton number={c.phone} />}
           {c.phone && (
             <a href={`tel:${c.phone}`} className="flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-[#1F3447] hover:bg-slate-50">
-              <Icon name="phone" className="h-4 w-4" /> Call
+              <Icon name="phone" className="h-4 w-4" /> Dial
             </a>
           )}
           {c.email && (
@@ -285,6 +287,7 @@ function CompanyView() {
                         <p className="truncate text-xs text-slate-500">{[ct.job_title, ct.phone, ct.email].filter(Boolean).join(", ")}</p>
                       </div>
                       <div className="flex items-center gap-1">
+                        {ct.phone && <CallButton number={ct.phone} compact />}
                         {ct.phone && (
                           <a href={`tel:${ct.phone}`} title="Call" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-[#1F3447]">
                             <Icon name="phone" className="h-4 w-4" />
@@ -360,7 +363,7 @@ function CompanyView() {
                         <Icon name="trash" className="h-4 w-4" />
                       </button>
                     </div>
-                    <p className="mt-1.5 whitespace-pre-wrap text-sm text-slate-800">{n.body}</p>
+                    <NoteBody body={n.body} />
                   </li>
                 ))}
               </ul>
