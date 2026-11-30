@@ -68,8 +68,8 @@ function Header() {
           <Link href="/looking-for-work" className="text-sm font-semibold text-white/85 hover:text-white">
             All jobs
           </Link>
-          <a href="tel:01216301643" className="hidden rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-dark sm:block">
-            0121 630 1643
+          <a href="tel:01218162469" className="hidden rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-dark sm:block">
+            0121 816 2469
           </a>
         </div>
       </div>

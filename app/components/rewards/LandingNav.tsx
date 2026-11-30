@@ -41,9 +41,9 @@ export default function LandingNav() {
             <Icon name="arrowLeft" className="h-4 w-4" />
             Back to Reach Network Recruitment
           </Link>
-          <Link href="tel:01216301643" className="hidden items-center gap-1.5 text-white/80 hover:text-white sm:flex">
+          <Link href="tel:01218162469" className="hidden items-center gap-1.5 text-white/80 hover:text-white sm:flex">
             <Icon name="phone" className="h-3.5 w-3.5" />
-            0121 630 1643
+            0121 816 2469
           </Link>
         </div>
       </div>

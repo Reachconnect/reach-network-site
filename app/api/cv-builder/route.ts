@@ -169,14 +169,14 @@ export async function POST(request: Request) {
       candidate = await upsertCandidate(i, null);
     } catch (e) {
       console.error("CV builder save error:", e);
-      return fail("Sorry, something went wrong. Please try again, or call us on 0121 630 1643.", 500);
+      return fail("Sorry, something went wrong. Please try again, or call us on 0121 816 2469.", 500);
     }
     const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
     const { count } = await db.from("crm_notes").select("id", { count: "exact", head: true }).eq("candidate_id", candidate.id).like("body", "Built a CV with the free CV builder%").gte("created_at", since);
     if ((count ?? 0) >= MAX_PER_DAY) return fail("You've made a few CVs today. Please edit the one you have, or try again tomorrow.", 429);
 
     const key = process.env.ANTHROPIC_API_KEY;
-    if (!key) return fail("The CV builder isn't available right now. Please call us on 0121 630 1643.", 500);
+    if (!key) return fail("The CV builder isn't available right now. Please call us on 0121 816 2469.", 500);
     const info = JSON.stringify({ wants: i.target, sector: i.sector, town: i.town, about: i.about, jobs: i.jobs, licences_and_tickets: i.tickets, education: i.education, anything_else: i.extras, today: new Date().toISOString().slice(0, 10) });
     let cv: Cv;
     try {

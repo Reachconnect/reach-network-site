@@ -48,7 +48,7 @@ export function looksLikeUkPhone(phone: string) {
   const p = String(phone || "").replace(/[\s()-]/g, "");
   if (!/^\+?\d{9,15}$/.test(p)) return false;
   if (p.startsWith("0") || p.startsWith("+") || p.startsWith("44")) return true;
-  // UK numbers typed without the leading 0, e.g. 7700 900123 or 121 630 1643 (01, 02 or 07 only)
+  // UK numbers typed without the leading 0, e.g. 7700 900123 or 121 816 2469 (01, 02 or 07 only)
   return p.length === 10 && /^[127]/.test(p);
 }
 

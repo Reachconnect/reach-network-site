@@ -46,7 +46,7 @@ function ContactForm() {
       if (!res.ok) throw new Error(j.error || "Something went wrong.");
       setStatus("done");
     } catch (err) {
-      setError(`${(err as Error).message} You can also call us on 0121 630 1643.`);
+      setError(`${(err as Error).message} You can also call us on 0121 816 2469.`);
       setStatus("idle");
     }
   }
@@ -163,11 +163,11 @@ export default function ContactUs() {
           </Link>
 
           <div className="flex shrink-0 items-center gap-3">
-            <a href="tel:01216301643" className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-white/85 transition hover:text-white sm:flex">
+            <a href="tel:01218162469" className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-white/85 transition hover:text-white sm:flex">
               <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 shrink-0">
                 <path d="M3.5 2.5A1.5 1.5 0 0 1 5 1h1.3a1.5 1.5 0 0 1 1.46 1.16l.62 2.68a1.5 1.5 0 0 1-.4 1.42l-1.1 1.1a11.5 11.5 0 0 0 5 5l1.1-1.1a1.5 1.5 0 0 1 1.42-.4l2.68.62A1.5 1.5 0 0 1 18 12.7V14a1.5 1.5 0 0 1-1.5 1.5C8.5 15.5 3.5 10.5 3.5 2.5z" />
               </svg>
-              0121 630 1643
+              0121 816 2469
             </a>
             <Link href="/book-a-call" className="hidden rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-dark sm:block">
               Let&rsquo;s Talk
@@ -241,8 +241,8 @@ export default function ContactUs() {
           </h1>
           <p className="mt-4 max-w-xl text-lg text-white/80">Call, email, pop in or send a message. Whatever&apos;s easiest for you.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="tel:01216301643" className="flex items-center gap-2 rounded-full bg-orange px-6 py-3.5 font-bold text-white shadow-lg shadow-orange/30 hover:bg-orange-dark">
-              <Icon d={PHONE_ICON} className="h-4 w-4" /> 0121 630 1643
+            <a href="tel:01218162469" className="flex items-center gap-2 rounded-full bg-orange px-6 py-3.5 font-bold text-white shadow-lg shadow-orange/30 hover:bg-orange-dark">
+              <Icon d={PHONE_ICON} className="h-4 w-4" /> 0121 816 2469
             </a>
             <a href="mailto:info@reachnetworkrec.com" className="flex items-center gap-2 rounded-full border border-white/30 px-6 py-3.5 font-bold text-white hover:bg-white/10">
               <Icon d={MAIL_ICON} className="h-4 w-4" /> info@reachnetworkrec.com
@@ -277,13 +277,13 @@ export default function ContactUs() {
             <div className="rounded-3xl bg-navy p-7 text-white">
               <p className="font-display text-xl font-bold">Get in touch</p>
               <div className="mt-5 space-y-4">
-                <a href="tel:01216301643" className="flex items-center gap-4 rounded-2xl bg-white/5 p-4 transition hover:bg-white/10">
+                <a href="tel:01218162469" className="flex items-center gap-4 rounded-2xl bg-white/5 p-4 transition hover:bg-white/10">
                   <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-orange">
                     <Icon d={PHONE_ICON} />
                   </span>
                   <span>
                     <span className="block text-xs text-white/60">Phone</span>
-                    <span className="block font-bold">0121 630 1643</span>
+                    <span className="block font-bold">0121 816 2469</span>
                   </span>
                 </a>
                 <a href="mailto:info@reachnetworkrec.com" className="flex items-center gap-4 rounded-2xl bg-white/5 p-4 transition hover:bg-white/10">

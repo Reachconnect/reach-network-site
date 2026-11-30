@@ -77,14 +77,14 @@ const WAYS = [
 ];
 
 const STEPS = [
-  { title: "Tell us what you need", body: "Use the form, or call 0121 630 1643. We'll ask the questions that matter for the role." },
+  { title: "Tell us what you need", body: "Use the form, or call 0121 816 2469. We'll ask the questions that matter for the role." },
   { title: "We find and check people", body: "Interviews, ID and right to work, licences and certificates, and references." },
   { title: "They start with you", body: "Briefed on your site, shifts and PPE before day one." },
   { title: "We stay in touch", body: "Feedback acted on fast, and replacements if someone isn't right." },
 ];
 
 const FAQS = [
-  { q: "How quickly can you supply staff?", a: "For short-notice temporary cover we'll aim to cover it the same or next day where we can. For permanent roles we usually send a shortlist within a few days. Call 0121 630 1643 if it's urgent." },
+  { q: "How quickly can you supply staff?", a: "For short-notice temporary cover we'll aim to cover it the same or next day where we can. For permanent roles we usually send a shortlist within a few days. Call 0121 816 2469 if it's urgent." },
   { q: "What do you check before someone starts?", a: "Every candidate is interviewed, and we check ID and right to work in the UK, plus the licences, certificates and references the role needs. Each industry page sets out the checks in detail." },
   { q: "How much does it cost?", a: "It depends on the role, the hours and whether it's temporary or permanent. Tell us what you need and we'll give you clear rates or a fee before anything starts, with no surprises." },
   { q: "Can we take a temp on permanently?", a: "Yes. Many of our temps go permanent. Our terms explain how that works, and we're happy to talk it through." },
@@ -163,7 +163,7 @@ function StaffRequest({ preset }: { preset: { sector: string; n: number } }) {
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Something went wrong.");
       setStatus("done");
     } catch (err) {
-      setError(`${(err as Error).message} Please call us on 0121 630 1643.`);
+      setError(`${(err as Error).message} Please call us on 0121 816 2469.`);
       setStatus("idle");
     }
   }
@@ -174,7 +174,7 @@ function StaffRequest({ preset }: { preset: { sector: string; n: number } }) {
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl text-green-700">✓</div>
         <p className="mt-4 font-display text-2xl font-extrabold text-navy">Request received</p>
         <p className="mt-2 text-slate-600">
-          Thanks, {w.fullName.split(" ")[0]}. We&apos;ve got your request for {w.howMany} x {w.role || sector?.label}. One of our team will call you shortly. If it&apos;s urgent, ring 0121 630 1643.
+          Thanks, {w.fullName.split(" ")[0]}. We&apos;ve got your request for {w.howMany} x {w.role || sector?.label}. One of our team will call you shortly. If it&apos;s urgent, ring 0121 816 2469.
         </p>
       </div>
     );
@@ -386,11 +386,11 @@ export default function INeedStaffPage() {
           </Link>
 
           <div className="flex shrink-0 items-center gap-3">
-            <a href="tel:01216301643" className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-white/85 transition hover:text-white sm:flex">
+            <a href="tel:01218162469" className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-white/85 transition hover:text-white sm:flex">
               <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 shrink-0">
                 <path d="M3.5 2.5A1.5 1.5 0 0 1 5 1h1.3a1.5 1.5 0 0 1 1.46 1.16l.62 2.68a1.5 1.5 0 0 1-.4 1.42l-1.1 1.1a11.5 11.5 0 0 0 5 5l1.1-1.1a1.5 1.5 0 0 1 1.42-.4l2.68.62A1.5 1.5 0 0 1 18 12.7V14a1.5 1.5 0 0 1-1.5 1.5C8.5 15.5 3.5 10.5 3.5 2.5z" />
               </svg>
-              0121 630 1643
+              0121 816 2469
             </a>
             <Link href="/book-a-call" className="hidden rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-dark sm:block">
               Let&rsquo;s Talk
@@ -477,8 +477,8 @@ export default function INeedStaffPage() {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="tel:01216301643" className="flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 font-bold text-white hover:bg-white/10">
-                Call 0121 630 1643
+              <a href="tel:01218162469" className="flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 font-bold text-white hover:bg-white/10">
+                Call 0121 816 2469
               </a>
               {total > 0 && <span className="rounded-full bg-orange/20 px-4 py-2 text-sm font-semibold text-orange">{total.toLocaleString()}+ registered candidates</span>}
             </div>
@@ -647,8 +647,8 @@ export default function INeedStaffPage() {
             <a href="#request" className="rounded-full bg-orange px-7 py-3.5 font-bold text-white shadow-lg shadow-orange/30 hover:bg-orange-dark">
               Request staff →
             </a>
-            <a href="tel:01216301643" className="rounded-full border border-white/30 px-7 py-3.5 font-bold text-white hover:bg-white/10">
-              Call 0121 630 1643
+            <a href="tel:01218162469" className="rounded-full border border-white/30 px-7 py-3.5 font-bold text-white hover:bg-white/10">
+              Call 0121 816 2469
             </a>
           </div>
         </div>

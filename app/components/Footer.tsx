@@ -77,11 +77,11 @@ export default function Footer() {
 
             <ul className="mt-6 space-y-3 text-sm">
               <li>
-                <a href="tel:01216301643" className="flex items-center gap-3 font-semibold text-white transition hover:text-orange">
+                <a href="tel:01218162469" className="flex items-center gap-3 font-semibold text-white transition hover:text-orange">
                   <svg viewBox="0 0 20 20" fill="currentColor" className={icon}>
                     <path d="M3.5 2.5A1.5 1.5 0 0 1 5 1h1.3a1.5 1.5 0 0 1 1.46 1.16l.62 2.68a1.5 1.5 0 0 1-.4 1.42l-1.1 1.1a11.5 11.5 0 0 0 5 5l1.1-1.1a1.5 1.5 0 0 1 1.42-.4l2.68.62A1.5 1.5 0 0 1 18 12.7V14a1.5 1.5 0 0 1-1.5 1.5C8.5 15.5 3.5 10.5 3.5 2.5z" />
                   </svg>
-                  0121 630 1643
+                  0121 816 2469
                 </a>
               </li>
               <li>

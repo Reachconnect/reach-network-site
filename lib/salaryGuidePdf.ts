@@ -66,7 +66,7 @@ function logo(p: PDFPage, f: Fonts, x: number, y: number, light = true) {
 
 function footer(p: PDFPage, f: Fonts, n: number) {
   p.drawRectangle({ x: 0, y: 0, width: W, height: 4, color: ORANGE });
-  text(p, `Reach Network Recruitment  ·  reachnetworkrec.com  ·  0121 630 1643`, M, 20, f.r, 8, GREY);
+  text(p, `Reach Network Recruitment  ·  reachnetworkrec.com  ·  0121 816 2469`, M, 20, f.r, 8, GREY);
   const t = `${n}`;
   text(p, t, W - M - f.r.widthOfTextAtSize(t, 8), 20, f.r, 8, GREY);
 }
@@ -109,7 +109,7 @@ export async function buildSalaryGuide(opts: { roles: GuideRole[]; crm: CrmRate[
     text(c, [opts.name, opts.company].filter(Boolean).join(", "), M + 14, y - 48, f.b, 11, WHITE);
   }
   text(c, date, M, 70, f.r, 10, rgb(0.7, 0.75, 0.8));
-  text(c, "reachnetworkrec.com  ·  0121 630 1643", M, 54, f.b, 10, WHITE);
+  text(c, "reachnetworkrec.com  ·  0121 816 2469", M, 54, f.b, 10, WHITE);
   c.drawRectangle({ x: 0, y: 0, width: W, height: 8, color: ORANGE });
 
   // ---------- Page 2: how to read + the legal floor ----------
@@ -203,7 +203,7 @@ export async function buildSalaryGuide(opts: { roles: GuideRole[]; crm: CrmRate[
     p.drawRectangle({ x: M, y: 70, width: col.w, height: 74, color: NAVY });
     text(p, `Need ${s.toLowerCase()} staff?`, M + 20, 118, f.b, 14, WHITE);
     text(p, "Checked people, matched to your site and shifts. Send a request in two minutes.", M + 20, 100, f.r, 9.5, rgb(0.8, 0.84, 0.88));
-    text(p, "reachnetworkrec.com/i-need-staff  ·  0121 630 1643", M + 20, 82, f.b, 9.5, ORANGE);
+    text(p, "reachnetworkrec.com/i-need-staff  ·  0121 816 2469", M + 20, 82, f.b, 9.5, ORANGE);
     footer(p, f, pageNo);
   }
 
@@ -255,7 +255,7 @@ export async function buildSalaryGuide(opts: { roles: GuideRole[]; crm: CrmRate[
   text(bk, "Let's talk.", M, H - 376, f.b, 38, ORANGE);
   y = para(bk, "Specialist recruitment for drivers, warehouse, manufacturing and engineering. Temporary, temp-to-perm and permanent, from our office in Bromsgrove.", M, H - 420, 400, f.r, 12, rgb(0.82, 0.86, 0.9), 1.5);
   const contacts = [
-    ["Call", "0121 630 1643"],
+    ["Call", "0121 816 2469"],
     ["Email", "info@reachnetworkrec.com"],
     ["Request staff", "reachnetworkrec.com/i-need-staff"],
     ["Visit", "132a High Street, Bromsgrove, B61 8ES"],

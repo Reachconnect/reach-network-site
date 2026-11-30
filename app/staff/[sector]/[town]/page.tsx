@@ -66,7 +66,7 @@ export default async function LocalPage({ params }: { params: Promise<Params> })
     "@type": "EmploymentAgency",
     name: "Reach Network Recruitment",
     url: "https://reachnetworkrec.com",
-    telephone: "+441216301643",
+    telephone: "+441218162469",
     address: { "@type": "PostalAddress", streetAddress: "132a High Street", addressLocality: "Bromsgrove", postalCode: "B61 8ES", addressCountry: "GB" },
     areaServed: { "@type": "City", name: t.name },
     makesOffer: { "@type": "Offer", itemOffered: { "@type": "Service", name: `${s.noun} in ${t.name}` } },
@@ -97,8 +97,8 @@ export default async function LocalPage({ params }: { params: Promise<Params> })
             <Link href="/i-need-staff#request" className="rounded-full bg-orange px-7 py-3.5 font-bold text-white shadow-lg shadow-orange/30 hover:bg-orange-dark">
               Request {s.people}
             </Link>
-            <a href="tel:01216301643" className="rounded-full border border-white/30 px-6 py-3.5 font-bold text-white hover:bg-white/10">
-              Call 0121 630 1643
+            <a href="tel:01218162469" className="rounded-full border border-white/30 px-6 py-3.5 font-bold text-white hover:bg-white/10">
+              Call 0121 816 2469
             </a>
           </div>
           <div className="mt-10 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3">
@@ -215,7 +215,7 @@ export default async function LocalPage({ params }: { params: Promise<Params> })
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 text-center lg:flex-row lg:px-8 lg:text-left">
           <div>
             <p className="font-display text-2xl font-extrabold text-white sm:text-3xl">Need {s.people} in {t.name}?</p>
-            <p className="mt-1 text-white/90">Send a request in two minutes or call 0121 630 1643.</p>
+            <p className="mt-1 text-white/90">Send a request in two minutes or call 0121 816 2469.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/i-need-staff#request" className="rounded-full bg-navy px-7 py-3.5 font-bold text-white hover:bg-navy-deep">

@@ -151,7 +151,7 @@ const cfg: IndustryConfig = {
   enquiryPlaceholder: "Anything else? Vehicle, trailer type, hours, pay rate",
   shiftOptions: ["Days", "Nights", "Weekends", "Mixed", "Tramping"],
   faqs: [
-  { q: "How quickly can you supply a driver?", a: "For short-notice temporary cover, call us on 0121 630 1643 and we'll aim to cover it the same or next day where we can. For permanent roles, we usually send a shortlist within a few days." },
+  { q: "How quickly can you supply a driver?", a: "For short-notice temporary cover, call us on 0121 816 2469 and we'll aim to cover it the same or next day where we can. For permanent roles, we usually send a shortlist within a few days." },
   { q: "Which areas do you cover?", a: "We supply drivers across the UK, and we're strongest in the Midlands. The map above shows where our registered drivers are." },
   { q: "Can we take a temporary driver on permanently?", a: "Yes. Many of our drivers start as temps and go permanent. Our terms explain how that works and what it costs, and we're happy to talk it through." },
   { q: "What if a driver isn't right for us?", a: "Tell us. We'll talk to you and the driver straight away and, if it's not working, find you a replacement." },

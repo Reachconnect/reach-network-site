@@ -145,7 +145,7 @@ const cfg: IndustryConfig = {
   enquiryPlaceholder: "Anything else? Qualifications needed, systems, salary or day rate, van and call-out",
   shiftOptions: ["Days", "Nights", "Rotating shifts", "Days with call-out", "Contract"],
   faqs: [
-    { q: "How quickly can you find an engineer?", a: "For permanent roles we usually send a shortlist within a few days. For short-notice contract or temporary cover, call us on 0121 630 1643 and we'll tell you honestly what's possible." },
+    { q: "How quickly can you find an engineer?", a: "For permanent roles we usually send a shortlist within a few days. For short-notice contract or temporary cover, call us on 0121 816 2469 and we'll tell you honestly what's possible." },
     { q: "How do you check qualifications?", a: "We see the certificates the role needs, and check them where there's a register to check against, such as the Gas Safe Register. We record expiry dates so renewals don't slip." },
     { q: "Do you supply contractors as well as permanent engineers?", a: "Yes: permanent hires, contractors and temporary cover. Tell us what suits your project and budget." },
     { q: "Can you find engineers who'll drive a company van?", a: "Yes. For field roles we check the engineer's driving licence for categories, points and any bans before they start." },

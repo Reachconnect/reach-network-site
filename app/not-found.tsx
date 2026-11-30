@@ -12,7 +12,7 @@ const LINKS = [
   { t: "Book a call", s: "Pick a time and we'll call you", h: "/book-a-call" },
   { t: "Pay rates and costs", s: "Free pay checker and cost calculator", h: "/pay-rates" },
   { t: "Take-home pay calculator", s: "Hourly rate to weekly pay", h: "/take-home-pay" },
-  { t: "Contact us", s: "0121 630 1643", h: "/contact-us" },
+  { t: "Contact us", s: "0121 816 2469", h: "/contact-us" },
 ];
 
 export default async function NotFound() {

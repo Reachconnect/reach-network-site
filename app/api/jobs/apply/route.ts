@@ -86,7 +86,7 @@ export async function POST(request: Request) {
       .single();
     if (error) {
       console.error("Website application failed:", error);
-      return fail("Sorry, something went wrong. Please call us on 0121 630 1643.", 500);
+      return fail("Sorry, something went wrong. Please call us on 0121 816 2469.", 500);
     }
     candidateId = created.id;
   }

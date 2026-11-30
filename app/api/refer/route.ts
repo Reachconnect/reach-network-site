@@ -41,7 +41,7 @@ export async function POST(req: Request) {
     });
   } catch (e) {
     console.error("Referral error:", e);
-    return NextResponse.json({ error: "Sorry, something went wrong. Please call us on 0121 630 1643." }, { status: 500 });
+    return NextResponse.json({ error: "Sorry, something went wrong. Please call us on 0121 816 2469." }, { status: 500 });
   }
   return NextResponse.json({ ok: true });
 }

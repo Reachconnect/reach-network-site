@@ -77,7 +77,7 @@ export default function ApplyForm({ jobKey, jobTitle, compact = false }: { jobKe
       <button type="submit" disabled={status === "sending" || !consent} className="w-full rounded-full bg-orange px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-dark disabled:opacity-50">
         {status === "sending" ? "Sending…" : jobTitle ? "Apply now" : "Send my details"}
       </button>
-      <p className="text-center text-xs text-slate-400">Prefer to talk? Call 0121 630 1643</p>
+      <p className="text-center text-xs text-slate-400">Prefer to talk? Call 0121 816 2469</p>
     </form>
   );
 }

@@ -96,11 +96,11 @@ export default function AboutUsPage() {
           </Link>
 
           <div className="flex shrink-0 items-center gap-3">
-            <a href="tel:01216301643" className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-white/85 transition hover:text-white sm:flex">
+            <a href="tel:01218162469" className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-white/85 transition hover:text-white sm:flex">
               <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 shrink-0">
                 <path d="M3.5 2.5A1.5 1.5 0 0 1 5 1h1.3a1.5 1.5 0 0 1 1.46 1.16l.62 2.68a1.5 1.5 0 0 1-.4 1.42l-1.1 1.1a11.5 11.5 0 0 0 5 5l1.1-1.1a1.5 1.5 0 0 1 1.42-.4l2.68.62A1.5 1.5 0 0 1 18 12.7V14a1.5 1.5 0 0 1-1.5 1.5C8.5 15.5 3.5 10.5 3.5 2.5z" />
               </svg>
-              0121 630 1643
+              0121 816 2469
             </a>
             <Link href="/book-a-call" className="hidden rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-dark sm:block">
               Let&rsquo;s Talk
@@ -283,9 +283,9 @@ export default function AboutUsPage() {
                 <Icon d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" className="mt-0.5 h-5 w-5 flex-none text-orange" />
                 132a High Street, Bromsgrove, B61 8ES
               </p>
-              <a href="tel:01216301643" className="flex items-center gap-3 font-semibold text-navy hover:text-orange">
+              <a href="tel:01218162469" className="flex items-center gap-3 font-semibold text-navy hover:text-orange">
                 <Icon d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" className="h-5 w-5 flex-none text-orange" />
-                0121 630 1643
+                0121 816 2469
               </a>
             </div>
             <Link href="/book-a-call" className="mt-8 self-start rounded-full bg-orange px-6 py-3 font-bold text-white hover:bg-orange-dark">

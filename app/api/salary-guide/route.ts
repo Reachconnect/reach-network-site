@@ -24,7 +24,7 @@ export async function POST(req: Request) {
   const spam = spamReason({ body: b, text: [f.name, f.company, f.jobTitle, f.sites], phone: f.phone });
   if (spam) {
     logSpam("salary-guide", spam, { name: f.name, company: f.company });
-    return NextResponse.json({ error: "Something went wrong. Please call us on 0121 630 1643." }, { status: 400 });
+    return NextResponse.json({ error: "Something went wrong. Please call us on 0121 816 2469." }, { status: 400 });
   }
 
   await addWebsiteLead({
@@ -52,9 +52,9 @@ export async function POST(req: Request) {
   await sendMail({
     to: f.email,
     subject: `Your Midlands pay rates guide ${GUIDE_YEAR}`,
-    text: `Hi ${first},\n\nThanks for downloading our pay rates guide. It's attached.\n\nIf you'd like current rates for a specific role or site, or need staff, just reply to this email or call 0121 630 1643.\n\nReach Network Recruitment`,
+    text: `Hi ${first},\n\nThanks for downloading our pay rates guide. It's attached.\n\nIf you'd like current rates for a specific role or site, or need staff, just reply to this email or call 0121 816 2469.\n\nReach Network Recruitment`,
     html: emailLayout(
-      [`Hi ${first},`, "Thanks for downloading our pay rates guide. It's attached to this email.", "If you'd like current rates for a specific role or site, or you need staff, just reply or call 0121 630 1643."],
+      [`Hi ${first},`, "Thanks for downloading our pay rates guide. It's attached to this email.", "If you'd like current rates for a specific role or site, or you need staff, just reply or call 0121 816 2469."],
       { label: "Request staff", url: "https://reachnetworkrec.com/i-need-staff#request" },
       "Reach Network Recruitment, 132a High Street, Bromsgrove, B61 8ES. You're getting this because you asked for our guide."
     ),

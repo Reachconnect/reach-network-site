@@ -65,7 +65,7 @@ export async function GET(req: Request) {
           {/* footer */}
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             {tag && <div style={{ display: "flex", background: ORANGE, color: "white", fontSize: 22, fontWeight: 800, padding: "10px 20px", borderRadius: 9999 }}>{tag}</div>}
-            <div style={{ fontSize: 24, color: "rgba(255,255,255,0.7)", fontWeight: 600, display: "flex" }}>reachnetworkrec.com · 0121 630 1643</div>
+            <div style={{ fontSize: 24, color: "rgba(255,255,255,0.7)", fontWeight: 600, display: "flex" }}>reachnetworkrec.com · 0121 816 2469</div>
           </div>
         </div>
 

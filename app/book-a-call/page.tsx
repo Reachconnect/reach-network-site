@@ -46,7 +46,7 @@ const FAQS = [
   { q: "Is the call free?", a: "Yes, always. We never charge candidates, and there's no obligation for employers." },
   { q: "How long is the call?", a: "Usually about 15 minutes. Longer if there's a lot to talk through." },
   { q: "I've seen a job on your website. Can I book a call about it?", a: "Of course. Please send your CV from the job page first, so we can talk about it on the call." },
-  { q: "What if I need to cancel or move it?", a: "Just reply to your confirmation email, or call us on 0121 630 1643, and we'll find another time." },
+  { q: "What if I need to cancel or move it?", a: "Just reply to your confirmation email, or call us on 0121 816 2469, and we'll find another time." },
   { q: "What happens after the call?", a: "Employers get a clear next step, such as a site visit, terms or a Reach Connect demo. Candidates get details of suitable roles by email." },
 ];
 
@@ -108,7 +108,7 @@ function Booking({ who, setWho }: { who: "employer" | "candidate"; setWho: (w: "
       if (!res.ok) throw new Error(j.error || "Something went wrong.");
       setStatus("done");
     } catch (err) {
-      setError(`${(err as Error).message} You can also call us on 0121 630 1643.`);
+      setError(`${(err as Error).message} You can also call us on 0121 816 2469.`);
       setStatus("idle");
     }
   }
@@ -266,11 +266,11 @@ export default function BookACallPage() {
           </Link>
 
           <div className="flex shrink-0 items-center gap-3">
-            <a href="tel:01216301643" className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-white/85 transition hover:text-white sm:flex">
+            <a href="tel:01218162469" className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-white/85 transition hover:text-white sm:flex">
               <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 shrink-0">
                 <path d="M3.5 2.5A1.5 1.5 0 0 1 5 1h1.3a1.5 1.5 0 0 1 1.46 1.16l.62 2.68a1.5 1.5 0 0 1-.4 1.42l-1.1 1.1a11.5 11.5 0 0 0 5 5l1.1-1.1a1.5 1.5 0 0 1 1.42-.4l2.68.62A1.5 1.5 0 0 1 18 12.7V14a1.5 1.5 0 0 1-1.5 1.5C8.5 15.5 3.5 10.5 3.5 2.5z" />
               </svg>
-              0121 630 1643
+              0121 816 2469
             </a>
             <Link href="/book-a-call" className="hidden rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-dark sm:block">
               Let&rsquo;s Talk
@@ -359,7 +359,7 @@ export default function BookACallPage() {
         <div className="mx-auto max-w-5xl px-6 lg:px-8">
           <Booking who={who} setWho={setWho} />
           <p className="mt-5 text-center text-sm text-slate-500">
-            Need us now? Call <a href="tel:01216301643" className="font-bold text-navy hover:text-orange">0121 630 1643</a>
+            Need us now? Call <a href="tel:01218162469" className="font-bold text-navy hover:text-orange">0121 816 2469</a>
           </p>
         </div>
       </section>
@@ -399,13 +399,13 @@ export default function BookACallPage() {
             </div>
           </div>
           <div className="space-y-3 lg:pt-14">
-            <a href="tel:01216301643" className="flex items-center gap-4 rounded-2xl bg-navy p-5 text-white transition hover:-translate-y-0.5">
+            <a href="tel:01218162469" className="flex items-center gap-4 rounded-2xl bg-navy p-5 text-white transition hover:-translate-y-0.5">
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange">
                 <Icon d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
               </span>
               <span>
                 <span className="block text-xs text-white/60">Call us</span>
-                <span className="block font-display text-lg font-bold">0121 630 1643</span>
+                <span className="block font-display text-lg font-bold">0121 816 2469</span>
               </span>
             </a>
             <div className="flex items-center gap-4 rounded-2xl border border-slate-200 p-5">

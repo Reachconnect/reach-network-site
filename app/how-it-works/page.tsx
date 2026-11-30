@@ -173,11 +173,11 @@ export default function HowItWorks() {
           </Link>
 
           <div className="flex shrink-0 items-center gap-3">
-            <a href="tel:01216301643" className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-white/85 transition hover:text-white sm:flex">
+            <a href="tel:01218162469" className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-white/85 transition hover:text-white sm:flex">
               <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 shrink-0">
                 <path d="M3.5 2.5A1.5 1.5 0 0 1 5 1h1.3a1.5 1.5 0 0 1 1.46 1.16l.62 2.68a1.5 1.5 0 0 1-.4 1.42l-1.1 1.1a11.5 11.5 0 0 0 5 5l1.1-1.1a1.5 1.5 0 0 1 1.42-.4l2.68.62A1.5 1.5 0 0 1 18 12.7V14a1.5 1.5 0 0 1-1.5 1.5C8.5 15.5 3.5 10.5 3.5 2.5z" />
               </svg>
-              0121 630 1643
+              0121 816 2469
             </a>
             <Link href="/book-a-call" className="hidden rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-dark sm:block">
               Let&rsquo;s Talk
@@ -335,13 +335,13 @@ export default function HowItWorks() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 text-center lg:flex-row lg:px-8 lg:text-left">
           <div>
             <p className="font-display text-2xl font-extrabold text-white sm:text-3xl">{who === "employer" ? "Ready when you are." : "Ready to start?"}</p>
-            <p className="mt-1 text-white/90">Call 0121 630 1643 or get started online.</p>
+            <p className="mt-1 text-white/90">Call 0121 816 2469 or get started online.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href={flow.cta.href} className="rounded-full bg-navy px-7 py-3.5 font-bold text-white hover:bg-navy-deep">
               {flow.cta.label}
             </Link>
-            <a href="tel:01216301643" className="rounded-full border-2 border-white px-7 py-3.5 font-bold text-white hover:bg-white hover:text-orange">
+            <a href="tel:01218162469" className="rounded-full border-2 border-white px-7 py-3.5 font-bold text-white hover:bg-white hover:text-orange">
               Call us
             </a>
           </div>

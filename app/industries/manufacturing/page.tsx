@@ -145,7 +145,7 @@ const cfg: IndustryConfig = {
   enquiryPlaceholder: "Anything else? Machines, processes, shift pattern, pay rate",
   shiftOptions: ["Days", "Nights", "Weekends", "Continental (4 on 4 off)", "Rotating"],
   faqs: [
-    { q: "How quickly can you supply manufacturing staff?", a: "For short-notice cover, call us on 0121 630 1643 and we'll aim to have people with you the same or next day where we can. Skilled roles like setters and welders can take a little longer, and for permanent roles we usually send a shortlist within a few days." },
+    { q: "How quickly can you supply manufacturing staff?", a: "For short-notice cover, call us on 0121 816 2469 and we'll aim to have people with you the same or next day where we can. Skilled roles like setters and welders can take a little longer, and for permanent roles we usually send a shortlist within a few days." },
     { q: "Can you staff a whole new shift?", a: "Yes. Tell us the numbers, skills and start date as early as you can, and we'll recruit, check and brief the team so they're ready to start together." },
     { q: "Do you supply food production staff?", a: "Yes. We brief everyone on hygiene rules before they start, and check food hygiene certificates where your site needs them." },
     { q: "Can we take someone on permanently?", a: "Yes. Many of our temps go permanent. Our terms explain how that works and what it costs, and we're happy to talk it through." },

@@ -35,7 +35,7 @@ export default function GuideForm() {
       a.remove();
       setStatus("done");
     } catch (err) {
-      setError(`${(err as Error).message} You can also call us on 0121 630 1643.`);
+      setError(`${(err as Error).message} You can also call us on 0121 816 2469.`);
       setStatus("idle");
     }
   }

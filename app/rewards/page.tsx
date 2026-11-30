@@ -217,8 +217,8 @@ export default function RewardsLandingPage() {
                 </Link>
               </div>
               <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-                <a href="tel:01216301643" className="flex items-center gap-2 hover:underline">
-                  <Icon name="phone" className="h-4 w-4" /> 0121 630 1643
+                <a href="tel:01218162469" className="flex items-center gap-2 hover:underline">
+                  <Icon name="phone" className="h-4 w-4" /> 0121 816 2469
                 </a>
                 <a href={`mailto:${EMAIL}`} className="flex items-center gap-2 hover:underline">
                   <Icon name="mail" className="h-4 w-4" /> {EMAIL}
@@ -240,8 +240,8 @@ export default function RewardsLandingPage() {
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0F2438] sm:text-4xl">Good to know</h2>
           <p className="mt-3 text-slate-600">
             Anything else? Call us on{" "}
-            <a href="tel:01216301643" className="font-bold text-[#0F2438] hover:text-[#F7931E]">
-              0121 630 1643
+            <a href="tel:01218162469" className="font-bold text-[#0F2438] hover:text-[#F7931E]">
+              0121 816 2469
             </a>
             .
           </p>

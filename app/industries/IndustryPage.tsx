@@ -109,7 +109,7 @@ function EnquiryForm({ cfg, role }: { cfg: IndustryConfig; role: string }) {
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Something went wrong.");
       setStatus("done");
     } catch (err) {
-      setError(`${(err as Error).message} Please call us on 0121 630 1643.`);
+      setError(`${(err as Error).message} Please call us on 0121 816 2469.`);
       setStatus("idle");
     }
   }
@@ -119,7 +119,7 @@ function EnquiryForm({ cfg, role }: { cfg: IndustryConfig; role: string }) {
       <div className="rounded-2xl bg-white p-8 text-center">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-3xl text-green-700">✓</div>
         <p className="mt-4 font-display text-xl font-bold text-navy">Thanks, {f.fullName.split(" ")[0]}</p>
-        <p className="mt-2 text-sm text-slate-600">We&apos;ve got your request for {f.numberOfStaff} x {f.rolesRequired}. One of our team will call you shortly. If it&apos;s urgent, ring 0121 630 1643.</p>
+        <p className="mt-2 text-sm text-slate-600">We&apos;ve got your request for {f.numberOfStaff} x {f.rolesRequired}. One of our team will call you shortly. If it&apos;s urgent, ring 0121 816 2469.</p>
       </div>
     );
   }
@@ -241,11 +241,11 @@ export default function IndustryPage({ cfg }: { cfg: IndustryConfig }) {
           </Link>
 
           <div className="flex shrink-0 items-center gap-3">
-            <a href="tel:01216301643" className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-white/85 transition hover:text-white sm:flex">
+            <a href="tel:01218162469" className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-white/85 transition hover:text-white sm:flex">
               <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 shrink-0">
                 <path d="M3.5 2.5A1.5 1.5 0 0 1 5 1h1.3a1.5 1.5 0 0 1 1.46 1.16l.62 2.68a1.5 1.5 0 0 1-.4 1.42l-1.1 1.1a11.5 11.5 0 0 0 5 5l1.1-1.1a1.5 1.5 0 0 1 1.42-.4l2.68.62A1.5 1.5 0 0 1 18 12.7V14a1.5 1.5 0 0 1-1.5 1.5C8.5 15.5 3.5 10.5 3.5 2.5z" />
               </svg>
-              0121 630 1643
+              0121 816 2469
             </a>
             <Link href="/book-a-call" className="hidden rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-dark sm:block">
               Let&rsquo;s Talk
@@ -325,8 +325,8 @@ export default function IndustryPage({ cfg }: { cfg: IndustryConfig }) {
             <a href="#enquire" className="flex items-center gap-2 rounded-full bg-orange px-7 py-3.5 font-bold text-white shadow-lg shadow-orange/30 transition hover:bg-orange-dark">
               Request {cfg.peopleWord} <span aria-hidden="true">→</span>
             </a>
-            <a href="tel:01216301643" className="flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 font-bold text-white transition hover:bg-white/10">
-              Call 0121 630 1643
+            <a href="tel:01218162469" className="flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 font-bold text-white transition hover:bg-white/10">
+              Call 0121 816 2469
             </a>
           </div>
           <div className="mt-10 flex flex-wrap gap-2">
@@ -533,8 +533,8 @@ export default function IndustryPage({ cfg }: { cfg: IndustryConfig }) {
                 </li>
               ))}
             </ul>
-            <a href="tel:01216301643" className="mt-8 inline-flex items-center gap-2 text-lg font-bold text-white hover:text-orange">
-              Or call 0121 630 1643 →
+            <a href="tel:01218162469" className="mt-8 inline-flex items-center gap-2 text-lg font-bold text-white hover:text-orange">
+              Or call 0121 816 2469 →
             </a>
           </div>
           <EnquiryForm cfg={cfg} role={t.title} />

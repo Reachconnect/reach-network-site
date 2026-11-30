@@ -82,7 +82,7 @@ export default function SalaryGuidePage() {
       <section className="bg-white py-14">
         <div className="mx-auto max-w-3xl px-6 text-center lg:px-8">
           <p className="font-display text-2xl font-extrabold text-navy">Want a quick answer instead?</p>
-          <p className="mt-2 text-slate-600">Try our pay rate checker and cost calculator, or call us on 0121 630 1643.</p>
+          <p className="mt-2 text-slate-600">Try our pay rate checker and cost calculator, or call us on 0121 816 2469.</p>
           <Link href="/pay-rates" className="mt-5 inline-block rounded-full border border-slate-300 px-6 py-3 font-bold text-navy hover:border-navy">
             Pay rates and costs →
           </Link>

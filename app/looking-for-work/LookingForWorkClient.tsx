@@ -194,11 +194,11 @@ export default function LookingForWorkClient({ jobs }: { jobs: Job[] }) {
           </Link>
 
           <div className="flex shrink-0 items-center gap-3">
-            <a href="tel:01216301643" className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-white/85 transition hover:text-white sm:flex">
+            <a href="tel:01218162469" className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-white/85 transition hover:text-white sm:flex">
               <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 shrink-0">
                 <path d="M3.5 2.5A1.5 1.5 0 0 1 5 1h1.3a1.5 1.5 0 0 1 1.46 1.16l.62 2.68a1.5 1.5 0 0 1-.4 1.42l-1.1 1.1a11.5 11.5 0 0 0 5 5l1.1-1.1a1.5 1.5 0 0 1 1.42-.4l2.68.62A1.5 1.5 0 0 1 18 12.7V14a1.5 1.5 0 0 1-1.5 1.5C8.5 15.5 3.5 10.5 3.5 2.5z" />
               </svg>
-              0121 630 1643
+              0121 816 2469
             </a>
             <Link href="/book-a-call" className="hidden rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-dark sm:block">
               Let&rsquo;s Talk
@@ -433,10 +433,10 @@ export default function LookingForWorkClient({ jobs }: { jobs: Job[] }) {
                 </span>
                 <span className="text-orange">→</span>
               </Link>
-              <a href="tel:01216301643" className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 font-bold text-navy transition hover:border-orange">
+              <a href="tel:01218162469" className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 font-bold text-navy transition hover:border-orange">
                 <span>
                   <span className="block text-xs font-normal text-slate-500">Rather talk?</span>
-                  0121 630 1643
+                  0121 816 2469
                 </span>
                 <span className="text-orange">→</span>
               </a>

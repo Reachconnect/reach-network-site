@@ -145,7 +145,7 @@ const cfg: IndustryConfig = {
   enquiryPlaceholder: "Anything else? Truck types, pick rates, hours, pay rate, peak dates",
   shiftOptions: ["Days", "Nights", "Weekends", "Mixed", "Peak season"],
   faqs: [
-    { q: "How quickly can you supply warehouse staff?", a: "For short-notice cover, call us on 0121 630 1643 and we'll aim to have people with you the same or next day where we can. For permanent roles, we usually send a shortlist within a few days." },
+    { q: "How quickly can you supply warehouse staff?", a: "For short-notice cover, call us on 0121 816 2469 and we'll aim to have people with you the same or next day where we can. For permanent roles, we usually send a shortlist within a few days." },
     { q: "Can you build a team for peak season?", a: "Yes. Tell us your dates and numbers as early as you can, and we'll recruit, check and brief a team ahead of time, ready to start when you need them." },
     { q: "Which FLT licences do you accept?", a: "Licences from accredited bodies: RTITB, ITSSAR, AITT and NPORS. We check which trucks the licence covers and when it was issued." },
     { q: "Can we take someone on permanently?", a: "Yes. Many of our temps go permanent. Our terms explain how that works and what it costs, and we're happy to talk it through." },
