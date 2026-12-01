@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { CallButton, NoteBody } from "../../PhoneBits";
+import TextHistory from "../../TextHistory";
 import BrandedCv from "../BrandedCv";
 import SpecCard from "../SpecCard";
 import { Icon, JOB_TYPES, NOTE_KINDS, STAGES, candidateName, timeAgo, ukDate, ukDateTime, waLink, type Candidate, type Specialism, type StageKey } from "../../crm";
@@ -233,6 +234,8 @@ function CandidateView() {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_22rem]">
         <div className="space-y-6">
+          <TextHistory candidateId={c.id} phone={c.phone} />
+
           {/* Notes and activity */}
           <section className="rounded-2xl bg-white p-5 shadow-sm">
             <h2 className="text-lg font-bold text-[#1F3447]">Notes and activity</h2>
